@@ -21,7 +21,7 @@ import static wo1261931780.stjavaWeb.history.aaa002jdbc20220531.Aaa001Demo.LOG_S
 public class Bbb006CheckCodeUtil {
 
 	public static final String VERIFY_CODES = "123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-	private static final Random RANDOM = new Random();
+	private static final Random RANDOM = new java.security.SecureRandom();
 
 
 	public static void main(String[] args) throws IOException {
@@ -70,7 +70,7 @@ public class Bbb006CheckCodeUtil {
 	public static void outputImage(int w, int h, OutputStream os, String code) throws IOException {
 		int verifySize = code.length();
 		BufferedImage image = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
-		Random rand = new Random();
+		Random rand = new java.security.SecureRandom();
 		Graphics2D g2 = image.createGraphics();
 		g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
@@ -95,7 +95,7 @@ public class Bbb006CheckCodeUtil {
 		g2.fillRect(0, 2, w, h - 4);
 
 		// 绘制干扰线
-		Random random = new Random();
+		Random random = new java.security.SecureRandom();
 		// 设置线条的颜色
 		g2.setColor(getRandColor(160, 200));
 		int demo = 20;
@@ -150,7 +150,7 @@ public class Bbb006CheckCodeUtil {
 			sources = VERIFY_CODES;
 		}
 		int codesLen = sources.length();
-		Random rand = new Random(System.currentTimeMillis());
+		Random rand = new java.security.SecureRandom();
 		StringBuilder verifyCode = new StringBuilder(verifySize);
 		for (int i = 0; i < verifySize; i++) {
 			verifyCode.append(sources.charAt(rand.nextInt(codesLen - 1)));

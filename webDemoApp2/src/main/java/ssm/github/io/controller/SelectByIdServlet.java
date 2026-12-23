@@ -28,27 +28,29 @@ public class SelectByIdServlet extends HttpServlet {
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		try {
-				request.setCharacterEncoding("UTF-8");
-				TbBrand brand = new TbBrand();
-				brand.setId(Integer.parseInt(request.getParameter("id")));
-				// request.setAttribute("brand", brand);
-				TbBrand resBrand = DemoService.selectById(Integer.parseInt(request.getParameter("id")));
-				request.setAttribute("brand", resBrand);
-				request.getRequestDispatcher("/changMessage.jsp").forward(request, response);
+
+		request.setCharacterEncoding("UTF-8");
+		TbBrand brand = new TbBrand();
+		brand.setId(Integer.parseInt(request.getParameter("id")));
+		// request.setAttribute("brand", brand);
+		TbBrand resBrand = DemoService.selectById(Integer.parseInt(request.getParameter("id")));
+		request.setAttribute("brand", resBrand);
+		request.getRequestDispatcher("/changMessage.jsp").forward(request, response);
 
 	
 		} catch (Exception e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(SelectByIdServlet.class.getName()).log(java.util.logging.Level.WARNING, "Servlet execution failed", e);
 		}
 	}
 
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		try {
-				this.doGet(request, response);
+
+		this.doGet(request, response);
 	
 		} catch (Exception e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(SelectByIdServlet.class.getName()).log(java.util.logging.Level.WARNING, "Servlet execution failed", e);
 		}
 	}
 }

@@ -24,25 +24,27 @@ public class Aaa104Servlet extends HttpServlet {
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		try {
-				request.setCharacterEncoding("UTF-8");
-				HttpSession session = request.getSession();
-				session.setAttribute("name", "paw");
-				// 这里还是使用键值对的形式去存取数据
-				// 但是paw，可以是一个object
-				// 从这个角度来说，session的数据量明显就比cooklie要大，适用的场景也更多
+
+		request.setCharacterEncoding("UTF-8");
+		HttpSession session = request.getSession();
+		session.setAttribute("name", "paw");
+		// 这里还是使用键值对的形式去存取数据
+		// 但是paw，可以是一个object
+		// 从这个角度来说，session的数据量明显就比cooklie要大，适用的场景也更多
 	
 		} catch (Exception e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Aaa104Servlet.class.getName()).log(java.util.logging.Level.WARNING, "Servlet execution failed", e);
 		}
 	}
 
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		try {
-				this.doGet(request, response);
+
+		this.doGet(request, response);
 	
 		} catch (Exception e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Aaa104Servlet.class.getName()).log(java.util.logging.Level.WARNING, "Servlet execution failed", e);
 		}
 	}
 }

@@ -36,7 +36,7 @@ public class Aaa008Case {
 				LOG_SHOW.debug(String.valueOf(objects.add(x)));
 			}
 		} catch (SQLException e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Aaa008Case.class.getName()).log(java.util.logging.Level.WARNING, "Exception occurred", e);
 		}
 		LOG_SHOW.debug(String.valueOf(objects));
 	}

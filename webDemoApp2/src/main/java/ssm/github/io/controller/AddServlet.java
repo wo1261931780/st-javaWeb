@@ -29,29 +29,31 @@ public class AddServlet extends HttpServlet {
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		try {
-				request.setCharacterEncoding("utf-8");
-				TbBrand tbBrand = new TbBrand();
-				tbBrand.setBrandName(request.getParameter("brandName"));
-				tbBrand.setCompanyName(request.getParameter("CompanyName"));
-				tbBrand.setOrdered(Integer.parseInt(request.getParameter("Ordered")));
-				tbBrand.setDescription(request.getParameter("Description"));
-				tbBrand.setStatus(Integer.parseInt(request.getParameter("Status")));
-				newService.insertNewRecorde(tbBrand);
 
-				request.getRequestDispatcher("/SelectServlet").forward(request, response);
+		request.setCharacterEncoding("utf-8");
+		TbBrand tbBrand = new TbBrand();
+		tbBrand.setBrandName(request.getParameter("brandName"));
+		tbBrand.setCompanyName(request.getParameter("CompanyName"));
+		tbBrand.setOrdered(Integer.parseInt(request.getParameter("Ordered")));
+		tbBrand.setDescription(request.getParameter("Description"));
+		tbBrand.setStatus(Integer.parseInt(request.getParameter("Status")));
+		newService.insertNewRecorde(tbBrand);
+
+		request.getRequestDispatcher("/SelectServlet").forward(request, response);
 	
 		} catch (Exception e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(AddServlet.class.getName()).log(java.util.logging.Level.WARNING, "Servlet execution failed", e);
 		}
 	}
 
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		try {
-				this.doGet(request, response);
+
+		this.doGet(request, response);
 	
 		} catch (Exception e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(AddServlet.class.getName()).log(java.util.logging.Level.WARNING, "Servlet execution failed", e);
 		}
 	}
 }

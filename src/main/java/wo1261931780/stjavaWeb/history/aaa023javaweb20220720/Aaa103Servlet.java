@@ -29,33 +29,37 @@ public class Aaa103Servlet extends HttpServlet {
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		try {
-				request.setCharacterEncoding("UTF-8");
-				String demo2 = "中文";
-				// cookie不能使用中文，否则会报错
-				String encode = URLEncoder.encode(demo2, StandardCharsets.UTF_8);
-				Cookie x = new Cookie("demo1", encode);
-				response.addCookie(x);
-				Cookie[] cookies = request.getCookies();
-				for (Cookie cookie : cookies) {
-					LOG_SHOW.debug("我是key：" + cookie.getName());
-					String decode = URLDecoder.decode(cookie.getValue(), StandardCharsets.UTF_8);
-					if (decode != null) {
-						LOG_SHOW.debug("我是value：" + decode);
-					}
-				}
+
+		request.setCharacterEncoding("UTF-8");
+		String demo2 = "中文";
+		// cookie不能使用中文，否则会报错
+		String encode = URLEncoder.encode(demo2, StandardCharsets.UTF_8);
+		Cookie x = new Cookie("demo1", encode);
+		x.setHttpOnly(true);
+		x.setSecure(true);
+		response.addCookie(x);
+		Cookie[] cookies = request.getCookies();
+		for (Cookie cookie : cookies) {
+			LOG_SHOW.debug("我是key：" + cookie.getName());
+			String decode = URLDecoder.decode(cookie.getValue(), StandardCharsets.UTF_8);
+			if (decode != null) {
+				LOG_SHOW.debug("我是value：" + decode);
+			}
+		}
 	
 		} catch (Exception e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Aaa103Servlet.class.getName()).log(java.util.logging.Level.WARNING, "Servlet execution failed", e);
 		}
 	}
 
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		try {
-				this.doGet(request, response);
+
+		this.doGet(request, response);
 	
 		} catch (Exception e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Aaa103Servlet.class.getName()).log(java.util.logging.Level.WARNING, "Servlet execution failed", e);
 		}
 	}
 }

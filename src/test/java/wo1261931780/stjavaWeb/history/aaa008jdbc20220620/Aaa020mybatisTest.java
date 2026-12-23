@@ -46,7 +46,7 @@ public class Aaa020mybatisTest {
 	// 		mapper.deleteById(id);
 	// 		sqlSession.close();
 	// 	} catch (IOException e) {
-	// 		e.printStackTrace();
+	// 		java.util.logging.Logger.getLogger(Aaa020mybatisTest.class.getName()).log(java.util.logging.Level.WARNING, "Exception occurred", e);
 	// 	}
 	// }
 	//
@@ -62,7 +62,7 @@ public class Aaa020mybatisTest {
 	// 		mapper.deleteByIds(id);
 	// 		sqlSession.close();
 	// 	} catch (IOException e) {
-	// 		e.printStackTrace();
+	// 		java.util.logging.Logger.getLogger(Aaa020mybatisTest.class.getName()).log(java.util.logging.Level.WARNING, "Exception occurred", e);
 	// 	}
 	// }
 	//
@@ -84,7 +84,7 @@ public class Aaa020mybatisTest {
 	// 		mapper.selectTotal(id, brandName, companyName);
 	// 		sqlSession.close();
 	// 	} catch (IOException e) {
-	// 		e.printStackTrace();
+	// 		java.util.logging.Logger.getLogger(Aaa020mybatisTest.class.getName()).log(java.util.logging.Level.WARNING, "Exception occurred", e);
 	// 	}
 	// }
 	//
@@ -108,7 +108,7 @@ public class Aaa020mybatisTest {
 	// 		mapper.mapCase(map);
 	// 		sqlSession.close();
 	// 	} catch (IOException e) {
-	// 		e.printStackTrace();
+	// 		java.util.logging.Logger.getLogger(Aaa020mybatisTest.class.getName()).log(java.util.logging.Level.WARNING, "Exception occurred", e);
 	// 	}
 	// 	// 上面这个问题没有解决
 	// }

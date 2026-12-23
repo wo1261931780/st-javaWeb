@@ -25,24 +25,26 @@ public class Bbb004Servlet extends HttpServlet {
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		try {
-				request.setCharacterEncoding("UTF-8");
-				// String name = request.getParameter("name");
 
-				boolean result = true;
-				response.getWriter().write("我是结果：" + result);
+		request.setCharacterEncoding("UTF-8");
+		// String name = request.getParameter("name");
+
+		boolean result = true;
+		response.getWriter().write("我是结果：" + result);
 	
 		} catch (Exception e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Bbb004Servlet.class.getName()).log(java.util.logging.Level.WARNING, "Servlet execution failed", e);
 		}
 	}
 
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		try {
-				this.doGet(request, response);
+
+		this.doGet(request, response);
 	
 		} catch (Exception e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Bbb004Servlet.class.getName()).log(java.util.logging.Level.WARNING, "Servlet execution failed", e);
 		}
 	}
 }

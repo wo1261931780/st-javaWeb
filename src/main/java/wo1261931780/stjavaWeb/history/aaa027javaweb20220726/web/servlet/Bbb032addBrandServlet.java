@@ -38,29 +38,31 @@ public class Bbb032addBrandServlet extends HttpServlet {
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		try {
-				request.setCharacterEncoding("UTF-8");
-				BufferedReader br = request.getReader();
-				String demo = br.readLine();
-				Bbb029TbBrand xxBrand = JSON.parseObject(demo, Bbb029TbBrand.class);
-				demoService.addBrand(xxBrand);
-				response.setContentType("text/plain;charset=UTF-8");
-				response.getWriter().write(HtmlUtils.htmlEscape(demo));
+				try {
+
+		request.setCharacterEncoding("UTF-8");
+		BufferedReader br = request.getReader();
+		String demo = br.readLine();
+		Bbb029TbBrand xxBrand = JSON.parseObject(demo, Bbb029TbBrand.class);
+		demoService.addBrand(xxBrand);
+		response.setContentType("text/plain;charset=UTF-8");
+		response.getWriter().write(HtmlUtils.htmlEscape(demo));
 
 	
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	}
+				} catch (Exception e) {
+					java.util.logging.Logger.getLogger(Bbb032addBrandServlet.class.getName()).log(java.util.logging.Level.WARNING, "Servlet execution failed", e);
+				}
+			}
 
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		try {
-				this.doGet(request, response);
+				try {
+
+		this.doGet(request, response);
 	
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	}
+				} catch (Exception e) {
+					java.util.logging.Logger.getLogger(Bbb032addBrandServlet.class.getName()).log(java.util.logging.Level.WARNING, "Servlet execution failed", e);
+				}
+			}
 }

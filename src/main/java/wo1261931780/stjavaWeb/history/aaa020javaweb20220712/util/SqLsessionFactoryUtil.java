@@ -31,7 +31,7 @@ public class SqLsessionFactoryUtil {
 			InputStream inputStream = Resources.getResourceAsStream(RESOURCE);
 			sqlSessionFactory = new SqlSessionFactoryBuilder().build(inputStream);
 		} catch (IOException e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(SqLsessionFactoryUtil.class.getName()).log(java.util.logging.Level.WARNING, "Exception occurred", e);
 		}
 	}
 	// 新建一个成员变量

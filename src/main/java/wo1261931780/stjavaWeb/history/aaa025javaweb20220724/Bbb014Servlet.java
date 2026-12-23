@@ -35,28 +35,30 @@ public class Bbb014Servlet extends HttpServlet {
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		try {
-				request.setCharacterEncoding("UTF-8");
-				List<Bbb015brandPojo> bbb015BrandPojos = result.selectAll();
-				// 将java对象转化为json字符串，成为序列化
-				// 将字符串转换为java对象，反序列化
-				String s = JSON.toJSONString(bbb015BrandPojos);
-				LOG_SHOW.debug("我是结果：" + s);
-				response.setContentType("text/json;charset=utf-8");
-				response.getWriter().write(s);
-				request.getParameter("name");// 这里是不能直接拿到json数据的
+
+		request.setCharacterEncoding("UTF-8");
+		List<Bbb015brandPojo> bbb015BrandPojos = result.selectAll();
+		// 将java对象转化为json字符串，成为序列化
+		// 将字符串转换为java对象，反序列化
+		String s = JSON.toJSONString(bbb015BrandPojos);
+		LOG_SHOW.debug("我是结果：" + s);
+		response.setContentType("text/json;charset=utf-8");
+		response.getWriter().write(s);
+		request.getParameter("name");// 这里是不能直接拿到json数据的
 	
 		} catch (Exception e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Bbb014Servlet.class.getName()).log(java.util.logging.Level.WARNING, "Servlet execution failed", e);
 		}
 	}
 
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		try {
-				this.doGet(request, response);
+
+		this.doGet(request, response);
 	
 		} catch (Exception e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Bbb014Servlet.class.getName()).log(java.util.logging.Level.WARNING, "Servlet execution failed", e);
 		}
 	}
 }

@@ -34,7 +34,7 @@ public class Aaa003Connection {
 			LOG_SHOW.debug(format);
 			connection.commit();// 提交事物
 		} catch (final Exception e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Aaa003Connection.class.getName()).log(java.util.logging.Level.WARNING, "Exception occurred", e);
 			// 在异常中进行事物的回滚操作
 			connection.rollback();// 回滚事物
 		}

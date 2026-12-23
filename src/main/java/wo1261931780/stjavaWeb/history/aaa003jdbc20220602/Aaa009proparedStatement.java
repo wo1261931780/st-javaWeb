@@ -35,13 +35,16 @@ public class Aaa009proparedStatement {
 			// String password = "' or '1' = '1";// 这里就是SQL注入
 			// select * from study002jdbc.account where id='1' and password='' or '1' = '1'
 			// 将一条完整的登录语句变成上面的样子，永远返回true，从而实现登录
-			String demoSql = "select * from demo_14_bank_account where id='" + id + "' and balance='" + password + "'";
-			ResultSet resultSet = statement.executeQuery(demoSql);
+			String demoSql = "select * from demo_14_bank_account where id=? and balance=?";
+			java.sql.PreparedStatement preparedStatement = connection.prepareStatement(demoSql);
+			preparedStatement.setInt(1, id);
+			preparedStatement.setString(2, password);
+			ResultSet resultSet = preparedStatement.executeQuery();
 			LOG_SHOW.debug(demoSql);
 			LOG_SHOW.debug(resultSet.next() ? "登陆成功" : "登陆失败");
 
 		} catch (SQLException e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Aaa009proparedStatement.class.getName()).log(java.util.logging.Level.WARNING, "Exception occurred", e);
 		}
 	}
 }

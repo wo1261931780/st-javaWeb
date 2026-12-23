@@ -50,7 +50,7 @@ public class Aaa023MybatisInsertTest {
 			// 主键不用手动添加，因为是自动递增的
 
 		} catch (IOException e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Aaa023MybatisInsertTest.class.getName()).log(java.util.logging.Level.WARNING, "Exception occurred", e);
 		}
 	}
 
@@ -79,7 +79,7 @@ public class Aaa023MybatisInsertTest {
 			Integer id = tbBrand0619.getId();
 			LOG_SHOW.debug(String.valueOf(id));
 		} catch (IOException e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Aaa023MybatisInsertTest.class.getName()).log(java.util.logging.Level.WARNING, "Exception occurred", e);
 		}
 	}
 
@@ -111,7 +111,7 @@ public class Aaa023MybatisInsertTest {
 			// LOG_SHOW.debug(format);
 
 		} catch (IOException e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Aaa023MybatisInsertTest.class.getName()).log(java.util.logging.Level.WARNING, "Exception occurred", e);
 		}
 	}
 
@@ -143,7 +143,7 @@ public class Aaa023MybatisInsertTest {
 			// LOG_SHOW.debug(format);
 
 		} catch (IOException e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Aaa023MybatisInsertTest.class.getName()).log(java.util.logging.Level.WARNING, "Exception occurred", e);
 		}
 	}
 }

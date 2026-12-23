@@ -19,59 +19,61 @@ public class Bbb009RegisterServlet extends HttpServlet {
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		try {
-				// 1. 获取用户名和密码数据
-				// String username = request.getParameter("username");
-				// String password = request.getParameter("password");
 
-				// Bbb010User User = new Bbb010User();
-				// User.setUsername(username);
-				// User.setPassword(password);
+		// 1. 获取用户名和密码数据
+		// String username = request.getParameter("username");
+		// String password = request.getParameter("password");
 
-				// 获取用户输入的验证码
-				String checkCode = request.getParameter("checkCode");
+		// Bbb010User User = new Bbb010User();
+		// User.setUsername(username);
+		// User.setPassword(password);
 
-				// 程序生成的验证码，从Session获取
-				HttpSession session = request.getSession();
-				String checkCodeGen = (String) session.getAttribute("checkCodeGen");
+		// 获取用户输入的验证码
+		String checkCode = request.getParameter("checkCode");
 
-				// 比对
-				if (!checkCodeGen.equalsIgnoreCase(checkCode)) {
+		// 程序生成的验证码，从Session获取
+		HttpSession session = request.getSession();
+		String checkCodeGen = (String) session.getAttribute("checkCodeGen");
 
-					request.setAttribute("register_msg", "验证码错误");
-					request.getRequestDispatcher("/bbb008register.jsp").forward(request, response);
+		// 比对
+		if (!checkCodeGen.equalsIgnoreCase(checkCode)) {
 
-					// 不允许注册
-					return;
-				}
+			request.setAttribute("register_msg", "验证码错误");
+			request.getRequestDispatcher("/bbb008register.jsp").forward(request, response);
 
-				// 2. 调用service 注册
-				// boolean flag = service.register(User);
-				boolean flag = true;
-				// 3. 判断注册成功与否
-				if (flag) {
-					// 注册功能，跳转登陆页面
+			// 不允许注册
+			return;
+		}
 
-					request.setAttribute("register_msg", "注册成功，请登录");
-					request.getRequestDispatcher("/login.jsp").forward(request, response);
-				} else {
-					// 注册失败，跳转到注册页面
+		// 2. 调用service 注册
+		// boolean flag = service.register(User);
+		boolean flag = true;
+		// 3. 判断注册成功与否
+		if (flag) {
+			// 注册功能，跳转登陆页面
 
-					request.setAttribute("register_msg", "用户名已存在");
-					request.getRequestDispatcher("/bbb008register.jsp").forward(request, response);
-				}
+			request.setAttribute("register_msg", "注册成功，请登录");
+			request.getRequestDispatcher("/login.jsp").forward(request, response);
+		} else {
+			// 注册失败，跳转到注册页面
+
+			request.setAttribute("register_msg", "用户名已存在");
+			request.getRequestDispatcher("/bbb008register.jsp").forward(request, response);
+		}
 	
 		} catch (Exception e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Bbb009RegisterServlet.class.getName()).log(java.util.logging.Level.WARNING, "Servlet execution failed", e);
 		}
 	}
 
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		try {
-				this.doGet(request, response);
+
+		this.doGet(request, response);
 	
 		} catch (Exception e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Bbb009RegisterServlet.class.getName()).log(java.util.logging.Level.WARNING, "Servlet execution failed", e);
 		}
 	}
 }

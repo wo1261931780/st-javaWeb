@@ -24,7 +24,7 @@ public class SqlSessionFactoryUtils {
 			InputStream inputStream = Resources.getResourceAsStream(RESOURCE);
 			sqlSessionFactory = new SqlSessionFactoryBuilder().build(inputStream);
 		} catch (IOException e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(SqlSessionFactoryUtils.class.getName()).log(java.util.logging.Level.WARNING, "Exception occurred", e);
 		}
 	}
 

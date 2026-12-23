@@ -24,28 +24,30 @@ public class Bbb034SelectAllServlet extends HttpServlet {
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		try {
-				// 1. 调用service查询
-				List<Bbb029TbBrand> brands = bbb031brandService.selectAll();
 
-				// 2. 转为JSON
-				String jsonString = JSON.toJSONString(brands);
+		// 1. 调用service查询
+		List<Bbb029TbBrand> brands = bbb031brandService.selectAll();
 
-				// 3. 写数据
-				response.setContentType("text/json;charset=utf-8");
-				response.getWriter().write(jsonString);
+		// 2. 转为JSON
+		String jsonString = JSON.toJSONString(brands);
+
+		// 3. 写数据
+		response.setContentType("text/json;charset=utf-8");
+		response.getWriter().write(jsonString);
 	
 		} catch (Exception e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Bbb034SelectAllServlet.class.getName()).log(java.util.logging.Level.WARNING, "Servlet execution failed", e);
 		}
 	}
 
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		try {
-				this.doGet(request, response);
+
+		this.doGet(request, response);
 	
 		} catch (Exception e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Bbb034SelectAllServlet.class.getName()).log(java.util.logging.Level.WARNING, "Servlet execution failed", e);
 		}
 	}
 }

@@ -44,7 +44,7 @@ public class Aaa022mybatisTest {
 			// LOG_SHOW.debug(tbBrand0619s.toString());
 			sqlSession.close();
 		} catch (IOException e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Aaa022mybatisTest.class.getName()).log(java.util.logging.Level.WARNING, "Exception occurred", e);
 		}
 	}
 
@@ -71,7 +71,7 @@ public class Aaa022mybatisTest {
 			// LOG_SHOW.debug(tbBrand0619s.toString());
 			sqlSession.close();
 		} catch (IOException e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Aaa022mybatisTest.class.getName()).log(java.util.logging.Level.WARNING, "Exception occurred", e);
 		}
 	}
 
@@ -101,7 +101,7 @@ public class Aaa022mybatisTest {
 			// LOG_SHOW.debug(tbBrand0619s.toString());
 			sqlSession.close();
 		} catch (IOException e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Aaa022mybatisTest.class.getName()).log(java.util.logging.Level.WARNING, "Exception occurred", e);
 		}
 	}
 
@@ -129,7 +129,7 @@ public class Aaa022mybatisTest {
 			// LOG_SHOW.debug(tbBrand0619s.toString());
 			sqlSession.close();
 		} catch (IOException e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Aaa022mybatisTest.class.getName()).log(java.util.logging.Level.WARNING, "Exception occurred", e);
 		}
 	}
 

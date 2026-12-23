@@ -40,7 +40,7 @@ public class Aaa010userLogin {
 			// 主要是提高了整体的性能
 
 		} catch (SQLException e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Aaa010userLogin.class.getName()).log(java.util.logging.Level.WARNING, "Exception occurred", e);
 		} finally {
 			connection.close();
 		}

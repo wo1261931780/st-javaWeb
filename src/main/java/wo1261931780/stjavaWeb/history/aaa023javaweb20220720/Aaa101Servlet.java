@@ -49,42 +49,46 @@ public class Aaa101Servlet extends HttpServlet {
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		try {
-				request.setCharacterEncoding("UTF-8");
-				// 这里是用来发送cookie的
-				Cookie x = new Cookie("demoName", "demoPaw");
-				response.addCookie(x);
-				x.setMaxAge(60 * 60 * 24 * 7); // 存在7天的时间
-				// 我们的java代码会自动进行运算，但是一般我们会直接放数据在里面，这样可以提高性能
 
-				Cookie[] cookies = request.getCookies();
-				for (Cookie cookie : cookies) {
-					LOG_SHOW.debug(cookie.getName());
-					LOG_SHOW.debug(cookie.getValue());
-					// demoName
-					// demoPaw
-					// Idea-d5c8856d
-					// bbb863f5-3074-4e7b-bc9c-bd7cf83343ec
-					// Webstorm-b9ef4fb5
-					// 0db14430-0fb3-4cd3-b4b0-b21398ff801d
-					// 这里默认会传回来所有的cookie，
-					// 不过换句话说，这样有安全问题，我可以拿到别的客户端发送的cookie数据
-					// 不过话说回来，也正是因为cookie是多个，所以上面才是数组的形式获取的
-					// 不过从我们上面构造cookie的过程也可以发现，cookie对于java来说，也是一个对象
-					// 我们浏览器中看到的set-cookie，实际上就是一个响应头
-				}
+		request.setCharacterEncoding("UTF-8");
+		// 这里是用来发送cookie的
+		Cookie x = new Cookie("demoName", "demoPaw");
+		x.setHttpOnly(true);
+		x.setSecure(true);
+		response.addCookie(x);
+		x.setMaxAge(60 * 60 * 24 * 7); // 存在7天的时间
+		// 我们的java代码会自动进行运算，但是一般我们会直接放数据在里面，这样可以提高性能
+
+		Cookie[] cookies = request.getCookies();
+		for (Cookie cookie : cookies) {
+			LOG_SHOW.debug(cookie.getName());
+			LOG_SHOW.debug(cookie.getValue());
+			// demoName
+			// demoPaw
+			// Idea-d5c8856d
+			// bbb863f5-3074-4e7b-bc9c-bd7cf83343ec
+			// Webstorm-b9ef4fb5
+			// 0db14430-0fb3-4cd3-b4b0-b21398ff801d
+			// 这里默认会传回来所有的cookie，
+			// 不过换句话说，这样有安全问题，我可以拿到别的客户端发送的cookie数据
+			// 不过话说回来，也正是因为cookie是多个，所以上面才是数组的形式获取的
+			// 不过从我们上面构造cookie的过程也可以发现，cookie对于java来说，也是一个对象
+			// 我们浏览器中看到的set-cookie，实际上就是一个响应头
+		}
 	
 		} catch (Exception e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Aaa101Servlet.class.getName()).log(java.util.logging.Level.WARNING, "Servlet execution failed", e);
 		}
 	}
 
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		try {
-				this.doGet(request, response);
+
+		this.doGet(request, response);
 	
 		} catch (Exception e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Aaa101Servlet.class.getName()).log(java.util.logging.Level.WARNING, "Servlet execution failed", e);
 		}
 	}
 }

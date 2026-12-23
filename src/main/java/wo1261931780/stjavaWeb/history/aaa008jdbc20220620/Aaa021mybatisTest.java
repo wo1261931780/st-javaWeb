@@ -36,7 +36,7 @@ public class Aaa021mybatisTest {
 
 			sqlSession.close();
 		} catch (IOException e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Aaa021mybatisTest.class.getName()).log(java.util.logging.Level.WARNING, "Exception occurred", e);
 		}
 
 	}

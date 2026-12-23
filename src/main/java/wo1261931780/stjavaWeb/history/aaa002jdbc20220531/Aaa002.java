@@ -38,7 +38,7 @@ public class Aaa002 {
 			// 定义出来的所有SQL语句，都需要放到statement中执行出来
 			LOG_SHOW.debug(String.valueOf(affectRow));
 		} catch (final SQLException e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Aaa002.class.getName()).log(java.util.logging.Level.WARNING, "Exception occurred", e);
 		}
 	}
 }

@@ -63,12 +63,12 @@ public class Bbb002Servlet extends HttpServlet {
 			// method.invoke(req, resp);
 			method.invoke(this, req, resp);
 		} catch (NoSuchMethodException e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Bbb002Servlet.class.getName()).log(java.util.logging.Level.WARNING, "Exception occurred", e);
 		} catch (InvocationTargetException e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Bbb002Servlet.class.getName()).log(java.util.logging.Level.WARNING, "Exception occurred", e);
 		} catch (IllegalAccessException e) {
 			// throw new RuntimeException(e);
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Bbb002Servlet.class.getName()).log(java.util.logging.Level.WARNING, "Exception occurred", e);
 		}
 
 	}

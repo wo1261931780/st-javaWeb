@@ -26,26 +26,28 @@ public class Aaa105Servlet extends HttpServlet {
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		try {
-				request.setCharacterEncoding("UTF-8");
-				HttpSession session = request.getSession();
-				Object result = session.getAttribute("name");
-				LOG_SHOW.debug("我是session：" + session);
-				LOG_SHOW.debug("我是result：" + result);
-				// 不需要强转，但是要session中先存好数据，否则拿不到
-				// LOG_SHOW.debug("我是result：" + result.toString());
+
+		request.setCharacterEncoding("UTF-8");
+		HttpSession session = request.getSession();
+		Object result = session.getAttribute("name");
+		LOG_SHOW.debug("我是session：" + session);
+		LOG_SHOW.debug("我是result：" + result);
+		// 不需要强转，但是要session中先存好数据，否则拿不到
+		// LOG_SHOW.debug("我是result：" + result.toString());
 	
 		} catch (Exception e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Aaa105Servlet.class.getName()).log(java.util.logging.Level.WARNING, "Servlet execution failed", e);
 		}
 	}
 
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		try {
-				this.doGet(request, response);
+
+		this.doGet(request, response);
 	
 		} catch (Exception e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Aaa105Servlet.class.getName()).log(java.util.logging.Level.WARNING, "Servlet execution failed", e);
 		}
 	}
 }

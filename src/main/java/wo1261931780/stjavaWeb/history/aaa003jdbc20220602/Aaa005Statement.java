@@ -35,7 +35,7 @@ public class Aaa005Statement {
 			// 我们有的时候会直接使用excute来执行update命令
 			// LOG_SHOW.debug("测试结果" + execute);
 		} catch (SQLException e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Aaa005Statement.class.getName()).log(java.util.logging.Level.WARNING, "Exception occurred", e);
 			LOG_SHOW.debug("测试结果");
 		} finally {
 			connection.close();

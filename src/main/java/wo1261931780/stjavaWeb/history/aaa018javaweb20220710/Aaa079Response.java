@@ -32,11 +32,12 @@ public class Aaa079Response extends HttpServlet {
 	@Override
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 		try {
-				// super.doGet(req, resp);
-				LOG_SHOW.debug("我被重定向了");
+
+		// super.doGet(req, resp);
+		LOG_SHOW.debug("我被重定向了");
 	
 		} catch (Exception e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Aaa079Response.class.getName()).log(java.util.logging.Level.WARNING, "Servlet execution failed", e);
 		}
 	}
 
@@ -49,11 +50,12 @@ public class Aaa079Response extends HttpServlet {
 	@Override
 	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 		try {
-				// super.doPost(req, resp);
-				this.doGet(req, resp);
+
+		// super.doPost(req, resp);
+		this.doGet(req, resp);
 	
 		} catch (Exception e) {
-			e.printStackTrace();
+			java.util.logging.Logger.getLogger(Aaa079Response.class.getName()).log(java.util.logging.Level.WARNING, "Servlet execution failed", e);
 		}
 	}
 }
