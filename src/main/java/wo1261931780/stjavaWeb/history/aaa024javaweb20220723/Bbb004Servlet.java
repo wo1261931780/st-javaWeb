@@ -24,15 +24,25 @@ import java.io.IOException;
 public class Bbb004Servlet extends HttpServlet {
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		request.setCharacterEncoding("UTF-8");
-		// String name = request.getParameter("name");
+		try {
+				request.setCharacterEncoding("UTF-8");
+				// String name = request.getParameter("name");
 
-		boolean result = true;
-		response.getWriter().write("我是结果：" + result);
+				boolean result = true;
+				response.getWriter().write("我是结果：" + result);
+	
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 	}
 
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		this.doGet(request, response);
+		try {
+				this.doGet(request, response);
+	
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 	}
 }

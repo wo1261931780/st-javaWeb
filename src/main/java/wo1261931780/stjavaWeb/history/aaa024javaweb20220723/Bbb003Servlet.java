@@ -22,12 +22,22 @@ import java.io.IOException;
 public class Bbb003Servlet extends HttpServlet {
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		request.setCharacterEncoding("UTF-8");
-		response.getWriter().write("我是ajax，我被执行了");
+		try {
+				request.setCharacterEncoding("UTF-8");
+				response.getWriter().write("我是ajax，我被执行了");
+	
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 	}
 
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		this.doGet(request, response);
+		try {
+				this.doGet(request, response);
+	
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 	}
 }

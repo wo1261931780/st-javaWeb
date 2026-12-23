@@ -31,8 +31,13 @@ public class Aaa079Response extends HttpServlet {
 	 */
 	@Override
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-		// super.doGet(req, resp);
-		LOG_SHOW.debug("我被重定向了");
+		try {
+				// super.doGet(req, resp);
+				LOG_SHOW.debug("我被重定向了");
+	
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 	}
 
 	/**
@@ -43,7 +48,12 @@ public class Aaa079Response extends HttpServlet {
 	 */
 	@Override
 	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-		// super.doPost(req, resp);
-		this.doGet(req, resp);
+		try {
+				// super.doPost(req, resp);
+				this.doGet(req, resp);
+	
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 	}
 }

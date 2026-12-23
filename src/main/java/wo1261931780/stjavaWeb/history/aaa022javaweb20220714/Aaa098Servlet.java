@@ -27,17 +27,27 @@ import java.util.List;
 public class Aaa098Servlet extends HttpServlet {
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// request.setCharacterEncoding("UTF-8");
-		List<Brand> x = new ArrayList<>();
-		x.add(new Brand(1, "三只松鼠", "三只松鼠", 100, "三只松鼠，好吃不上火", 1));
-		x.add(new Brand(2, "优衣库", "优衣库", 200, "优衣库，服适人生", 0));
-		x.add(new Brand(3, "小米", "小米科技有限公司", 1000, "为发烧而生", 1));
-		request.setAttribute("brand", x);
-		request.getRequestDispatcher("/aaa095.jsp").forward(request, response);
+		try {
+				// request.setCharacterEncoding("UTF-8");
+				List<Brand> x = new ArrayList<>();
+				x.add(new Brand(1, "三只松鼠", "三只松鼠", 100, "三只松鼠，好吃不上火", 1));
+				x.add(new Brand(2, "优衣库", "优衣库", 200, "优衣库，服适人生", 0));
+				x.add(new Brand(3, "小米", "小米科技有限公司", 1000, "为发烧而生", 1));
+				request.setAttribute("brand", x);
+				request.getRequestDispatcher("/aaa095.jsp").forward(request, response);
+	
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 	}
 
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		this.doGet(request, response);
+		try {
+				this.doGet(request, response);
+	
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 	}
 }

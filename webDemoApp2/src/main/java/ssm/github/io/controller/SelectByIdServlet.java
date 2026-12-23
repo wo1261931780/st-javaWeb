@@ -27,18 +27,28 @@ public class SelectByIdServlet extends HttpServlet {
 
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		request.setCharacterEncoding("UTF-8");
-		TbBrand brand = new TbBrand();
-		brand.setId(Integer.parseInt(request.getParameter("id")));
-		// request.setAttribute("brand", brand);
-		TbBrand resBrand = DemoService.selectById(Integer.parseInt(request.getParameter("id")));
-		request.setAttribute("brand", resBrand);
-		request.getRequestDispatcher("/changMessage.jsp").forward(request, response);
+		try {
+				request.setCharacterEncoding("UTF-8");
+				TbBrand brand = new TbBrand();
+				brand.setId(Integer.parseInt(request.getParameter("id")));
+				// request.setAttribute("brand", brand);
+				TbBrand resBrand = DemoService.selectById(Integer.parseInt(request.getParameter("id")));
+				request.setAttribute("brand", resBrand);
+				request.getRequestDispatcher("/changMessage.jsp").forward(request, response);
 
+	
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 	}
 
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		this.doGet(request, response);
+		try {
+				this.doGet(request, response);
+	
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 	}
 }

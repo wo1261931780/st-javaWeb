@@ -28,15 +28,25 @@ public class SelectServlet extends HttpServlet {
 
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// request.setCharacterEncoding("UTF-8");
+		try {
+				// request.setCharacterEncoding("UTF-8");
 
-		List<TbBrand> tbBrands = demoService.selectAll();
-		request.setAttribute("brand", tbBrands);
-		request.getRequestDispatcher("/showMeTable.jsp").forward(request, response);
+				List<TbBrand> tbBrands = demoService.selectAll();
+				request.setAttribute("brand", tbBrands);
+				request.getRequestDispatcher("/showMeTable.jsp").forward(request, response);
+	
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 	}
 
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		this.doGet(request, response);
+		try {
+				this.doGet(request, response);
+	
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 	}
 }

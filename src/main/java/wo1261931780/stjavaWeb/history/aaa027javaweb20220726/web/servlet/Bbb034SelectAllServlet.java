@@ -23,19 +23,29 @@ public class Bbb034SelectAllServlet extends HttpServlet {
 
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// 1. 调用service查询
-		List<Bbb029TbBrand> brands = bbb031brandService.selectAll();
+		try {
+				// 1. 调用service查询
+				List<Bbb029TbBrand> brands = bbb031brandService.selectAll();
 
-		// 2. 转为JSON
-		String jsonString = JSON.toJSONString(brands);
+				// 2. 转为JSON
+				String jsonString = JSON.toJSONString(brands);
 
-		// 3. 写数据
-		response.setContentType("text/json;charset=utf-8");
-		response.getWriter().write(jsonString);
+				// 3. 写数据
+				response.setContentType("text/json;charset=utf-8");
+				response.getWriter().write(jsonString);
+	
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 	}
 
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		this.doGet(request, response);
+		try {
+				this.doGet(request, response);
+	
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 	}
 }

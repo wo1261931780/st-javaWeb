@@ -34,16 +34,26 @@ public class Bbb032brandServlet extends HttpServlet {
 
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		request.setCharacterEncoding("UTF-8");
-		List<Bbb029TbBrand> bbb029TbBrands = demoService.selectAll();
-		// Bbb029TbBrands
-		String resultString = JSON.toJSONString(bbb029TbBrands);
-		response.setContentType("text/html;charset=utf-8");
-		response.getWriter().write(resultString);
+		try {
+				request.setCharacterEncoding("UTF-8");
+				List<Bbb029TbBrand> bbb029TbBrands = demoService.selectAll();
+				// Bbb029TbBrands
+				String resultString = JSON.toJSONString(bbb029TbBrands);
+				response.setContentType("text/html;charset=utf-8");
+				response.getWriter().write(resultString);
+	
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 	}
 
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		this.doGet(request, response);
+		try {
+				this.doGet(request, response);
+	
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 	}
 }

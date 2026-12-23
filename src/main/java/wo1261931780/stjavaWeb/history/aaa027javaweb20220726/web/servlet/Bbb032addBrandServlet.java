@@ -23,6 +23,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.BufferedReader;
 import java.io.IOException;
+import org.springframework.web.util.HtmlUtils;
 
 /**
  * @author liujiajun_junw
@@ -37,18 +38,29 @@ public class Bbb032addBrandServlet extends HttpServlet {
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		request.setCharacterEncoding("UTF-8");
-		BufferedReader br = request.getReader();
-		String demo = br.readLine();
-		Bbb029TbBrand xxBrand = JSON.parseObject(demo, Bbb029TbBrand.class);
-		demoService.addBrand(xxBrand);
-		response.getWriter().write(demo);
+		try {
+				request.setCharacterEncoding("UTF-8");
+				BufferedReader br = request.getReader();
+				String demo = br.readLine();
+				Bbb029TbBrand xxBrand = JSON.parseObject(demo, Bbb029TbBrand.class);
+				demoService.addBrand(xxBrand);
+				response.setContentType("text/plain;charset=UTF-8");
+				response.getWriter().write(HtmlUtils.htmlEscape(demo));
 
+	
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 	}
 
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		this.doGet(request, response);
+		try {
+				this.doGet(request, response);
+	
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 	}
 }

@@ -25,17 +25,27 @@ import static wo1261931780.stjavaWeb.history.aaa002jdbc20220531.Aaa001Demo.LOG_S
 public class Aaa105Servlet extends HttpServlet {
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		request.setCharacterEncoding("UTF-8");
-		HttpSession session = request.getSession();
-		Object result = session.getAttribute("name");
-		LOG_SHOW.debug("我是session：" + session);
-		LOG_SHOW.debug("我是result：" + result);
-		// 不需要强转，但是要session中先存好数据，否则拿不到
-		// LOG_SHOW.debug("我是result：" + result.toString());
+		try {
+				request.setCharacterEncoding("UTF-8");
+				HttpSession session = request.getSession();
+				Object result = session.getAttribute("name");
+				LOG_SHOW.debug("我是session：" + session);
+				LOG_SHOW.debug("我是result：" + result);
+				// 不需要强转，但是要session中先存好数据，否则拿不到
+				// LOG_SHOW.debug("我是result：" + result.toString());
+	
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 	}
 
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		this.doGet(request, response);
+		try {
+				this.doGet(request, response);
+	
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 	}
 }

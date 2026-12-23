@@ -7,6 +7,8 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.util.HashSet;
+import java.util.Set;
 
 import static wo1261931780.stjavaWeb.history.aaa002jdbc20220531.Aaa001Demo.LOG_SHOW;
 
@@ -30,6 +32,15 @@ import static wo1261931780.stjavaWeb.history.aaa002jdbc20220531.Aaa001Demo.LOG_S
  * @exception
  */
 public class Bbb002Servlet extends HttpServlet {
+	private static final Set<String> ACTION_ALLOW_LIST = new HashSet<>();
+
+	static {
+		ACTION_ALLOW_LIST.add("addAccount");
+		ACTION_ALLOW_LIST.add("delByIds");
+		ACTION_ALLOW_LIST.add("selectAll");
+		ACTION_ALLOW_LIST.add("selectGroupByPages");
+	}
+
 	@Override
 	protected void service(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 		// super.service(req, resp);
@@ -44,6 +55,10 @@ public class Bbb002Servlet extends HttpServlet {
 		// 谁在访问这个分发的文件，那么就是谁作为对象，参与下面的调用过程
 		Class<? extends Bbb002Servlet> aClass = this.getClass();
 		try {
+			if (!ACTION_ALLOW_LIST.contains(substring)) {
+				resp.setStatus(HttpServletResponse.SC_FORBIDDEN);
+				return;
+			}
 			Method method = aClass.getMethod(substring, HttpServletRequest.class, HttpServletResponse.class);
 			// method.invoke(req, resp);
 			method.invoke(this, req, resp);
